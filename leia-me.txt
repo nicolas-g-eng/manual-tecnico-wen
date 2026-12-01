@@ -1,26 +1,27 @@
-MANUAL TECNICO WEN v3.6 - nova calculadora 3.12 RASGAMENTO DE CHAPA
+MANUAL TECNICO WEN v3.7 - 3.12 Rasgamento de Chapa: 3 modos e pergunta simples de "lados"
 
-O QUE MUDOU (sobre a v3.5)
-- Aba nova 3.12 "Rasgamento de Chapa" (capitulo 3, apos 3.11): cisalhamento da chapa entre o furo e a borda, so esse modo de falha, com veredito proprio APROVADO/REPROVADO.
-- Entradas: material da chapa (Sy da aba 2.1, padrao ASTM A36), carga F, diametro do furo d, distancia centro-borda e, espessura t,
-  numero de planos de corte n (1 ou 2, padrao 2), comprimento do plano medido no CAD L (opcional; 0 = nao usar; se preenchido substitui e - d/2),
-  FS requerido (vem de Inicio!D16, editavel nesta aba).
-- Calculo: L usado = L medido ou e - d/2; A = n.L.t; tau = F/A; tau adm = 0,577.Sy/FS; FS = 0,577.Sy/tau; veredito; Carga maxima Fmax = A.0,577.Sy/FS;
-  distancia minima centro-borda e min = d/2 + F.FS/(n.0,577.Sy.t); comprimento minimo do plano Lmin. Validacao dos dados com mensagem (e <= d/2, t <= 0, n diferente de 1 e 2, F <= 0...).
-- Figura nova media/f312.svg (chapa, furo, planos de corte hachurados, F, e, L = e - d/2).
-- Entra no indice (cap. 3), na busca e no Painel FS (linha "Rasgamento da borda da chapa").
-- Confere com a 6.4 (linha Rasgamento da borda, C73/C74) quando n = 2 e L = e - d/2: mesmos dados da 6.4 dao tau 52,63 MPa e FS 2,74 nas duas.
-- Versao do app 3.6.0; cache do service worker: wen-manual-v36-rasgamento-01 (inclui media/f312.svg). Texto "29 calculadoras" -> "30" (index.html, manifest, tela inicial).
-- Demais 73 abas: valores identicos aos da v3.5 (3.482 celulas conferidas).
-Arquivos alterados: data.json, sw.js, js/app.js, index.html, manifest.webmanifest, leia-me.txt. Novo: media/f312.svg.
+O QUE MUDOU (sobre a v3.6)
+- 3.12 ganhou o seletor "Como informar o plano de corte" com 3 modos:
+  1) Por furo (d e e) [padrao]: igual a v3.6 (L = e - d/2, ou L medido no CAD). Resultado identico: com os dados da 6.4 da tau 52,63 MPa e FS 2,74 (igual a 6.4 C73/C74).
+  2) Por parede (w): informe so quanto de material tem entre o furo e a borda (padrao 10 mm). Lp = w (com 2 lados, vale para cada lado). d, e e L medido somem da tela.
+  3) Por area do CAD: informe a area de UMA face de corte lida no SolidWorks (Avaliar > Medir, clique na face azul). A = n x Aface. d, e, w, L e espessura t somem da tela.
+- "Numero de planos de corte" virou a pergunta "Quantos lados da chapa seguram o pino?" com lista: 2 lados (padrao) | 1 lado. O n (1 ou 2) sai da lista para as formulas, sem digitar numero.
+- Campos nao usados no modo escolhido ficam ocultos e nao entram na validacao nem no resumo; os valores deles ficam guardados e voltam ao trocar de modo.
+- Resultados: Lp, A, tau, tau adm, FS, veredito, Fmax. "e minima" so no modo furo; no modo parede mostra "Parede minima (w min.)"; Lmin nos modos furo e parede;
+  no modo area mostra "Area minima para passar" (total e por lado).
+- Texto novo: "So cisalhamento. Se a carga tambem traciona, flexiona ou esmaga essa regiao, confira 3.2, 3.3 e 6.4."
+- Figura media/f312.svg: legenda "corte em cada lado (n)", "L = e - d/2 (ou parede w)" e "parede w" no lado da borda.
+- js/app.js: o cartao "Resultados" (lateral) passou a ignorar linhas com rotulo "(nao usado)".
+- Versao do app 3.7.0; cache do service worker: wen-manual-v37-lados-01.
+- As outras 73 abas nao mudaram (3.482 celulas conferidas contra a v3.6).
+Arquivos alterados: data.json, sw.js, js/app.js, media/f312.svg, leia-me.txt.
 
 COMO PUBLICAR (GitHub, sem git)
 1. Repositorio nicolas-g-eng/manual-tecnico-wen > Add file > Upload files.
-2. Arraste o CONTEUDO da pasta v3.6 (completa) OU da pasta v3.6-SO-ALTERADOS (so o que mudou, com as subpastas js/ e media/), nao a pasta em si.
+2. Arraste o CONTEUDO da pasta v3.7 (completa) OU da pasta v3.7-SO-ALTERADOS (so o que mudou, com as subpastas js/ e media/), nao a pasta em si.
 3. Commit. Abra o app uma vez com internet para baixar o cache novo.
 
 COMO VOLTAR ATRAS
-- Envie de novo, pelo Upload files, o CONTEUDO da pasta manual-tecnico-wen-v3.5 (completa). O sw.js da v3.5 tem outro nome de cache e o app volta a v3.5.
-  O arquivo media/f312.svg pode ficar no repositorio sem efeito.
+- Envie de novo, pelo Upload files, o CONTEUDO da v3.6 (zip manual-tecnico-wen-v3.6.zip) ou da v3.5. O sw.js delas tem outro nome de cache e o app volta a versao anterior.
 
 AVISO: pre-dimensionamento. Verificacao preliminar de um modo de falha; nao substitui o calculo completo nem a validacao do engenheiro responsavel (ART).

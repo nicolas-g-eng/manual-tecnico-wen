@@ -1,7 +1,7 @@
 /* Manual Técnico do Engenheiro — Wen Technology — lógica do aplicativo */
 (function () {
   'use strict';
-  var VERSION = '3.6.0';
+  var VERSION = '3.7.0';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -569,7 +569,7 @@
         var sig = (typeof v === 'string') ? v : o.t; if (r.kind !== 'in') { if (el.dataset.prev !== undefined && el.dataset.prev !== sig) { V.classList.remove('tick'); void V.offsetWidth; V.classList.add('tick'); } el.dataset.prev = sig; }
       }
       fxField(s, el, r);
-      if (r.kind === 'main' || r.stt) sumRows.push({ label: label, v: v, o: fmtOut(s, r, v), unit: unit, stt: r.stt, eq: eqOf(v, unit) });
+      if ((r.kind === 'main' || r.stt) && !/^\(não usado\)$/i.test(label)) sumRows.push({ label: label, v: v, o: fmtOut(s, r, v), unit: unit, stt: r.stt, eq: eqOf(v, unit) });
     });
     var S2 = $('#sum');
     if (S2) {
