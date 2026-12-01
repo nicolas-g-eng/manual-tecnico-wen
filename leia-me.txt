@@ -1,22 +1,26 @@
-MANUAL TECNICO WEN v3.5 - painel "Formulas" em nomes e simbolos
+MANUAL TECNICO WEN v3.6 - nova calculadora 3.12 RASGAMENTO DE CHAPA
 
-O QUE MUDOU (sobre a v3.4)
-- Botao "Formulas" em TODAS as 29 calculadoras: abre um painel unico com todas as formulas da calculadora, agrupadas por bloco,
-  em nomes e simbolos (sem $C$31): "Nome - simbolo = formula - resultado e unidade". Busca por nome ou simbolo.
-- Formulas com selecao (CHOOSE/SE: secao, esquema da viga...) aparecem ABERTAS, uma sub-linha por caso, com o nome do caso e o caso ATIVO marcado;
-  cada caso se edita isoladamente (os outros nao mudam).
-- Edicao em nomes: digite o simbolo (L, P, E, Ix, sigma...) ou [nome da linha]; autocompletar com nome, valor e unidade;
-  botoes ^ raiz pi x / SE MIN MAX ABS; "Valor agora" mostra a conta com os numeros: Ix = 40 . 80^3 / 10 = 2 048 000 mm4 (= 204,8 cm4).
-- Notacao matematica (potencia, fracao, raiz, indices) no painel e no memorial. Memorial traz "Equacoes usadas (com os numeros)".
-- Clique no nome de uma linha: destaca de onde ela vem e para onde vai.
-- 3.3: cartao "Parametros de decisao" no topo (esquema, criterio de flecha L/N, fator de seguranca, material e E).
-- Mantido: restaurar por linha/caso/calculadora, exportar/importar, linhas proprias, validacao com mensagem clara,
-  persistencia no aparelho, memorial com "formula alterada pelo usuario", milhar com espaco, mm4 -> cm4.
+O QUE MUDOU (sobre a v3.5)
+- Aba nova 3.12 "Rasgamento de Chapa" (capitulo 3, apos 3.11): cisalhamento da chapa entre o furo e a borda, so esse modo de falha, com veredito proprio APROVADO/REPROVADO.
+- Entradas: material da chapa (Sy da aba 2.1, padrao ASTM A36), carga F, diametro do furo d, distancia centro-borda e, espessura t,
+  numero de planos de corte n (1 ou 2, padrao 2), comprimento do plano medido no CAD L (opcional; 0 = nao usar; se preenchido substitui e - d/2),
+  FS requerido (vem de Inicio!D16, editavel nesta aba).
+- Calculo: L usado = L medido ou e - d/2; A = n.L.t; tau = F/A; tau adm = 0,577.Sy/FS; FS = 0,577.Sy/tau; veredito; Carga maxima Fmax = A.0,577.Sy/FS;
+  distancia minima centro-borda e min = d/2 + F.FS/(n.0,577.Sy.t); comprimento minimo do plano Lmin. Validacao dos dados com mensagem (e <= d/2, t <= 0, n diferente de 1 e 2, F <= 0...).
+- Figura nova media/f312.svg (chapa, furo, planos de corte hachurados, F, e, L = e - d/2).
+- Entra no indice (cap. 3), na busca e no Painel FS (linha "Rasgamento da borda da chapa").
+- Confere com a 6.4 (linha Rasgamento da borda, C73/C74) quando n = 2 e L = e - d/2: mesmos dados da 6.4 dao tau 52,63 MPa e FS 2,74 nas duas.
+- Versao do app 3.6.0; cache do service worker: wen-manual-v36-rasgamento-01 (inclui media/f312.svg). Texto "29 calculadoras" -> "30" (index.html, manifest, tela inicial).
+- Demais 73 abas: valores identicos aos da v3.5 (3.482 celulas conferidas).
+Arquivos alterados: data.json, sw.js, js/app.js, index.html, manifest.webmanifest, leia-me.txt. Novo: media/f312.svg.
 
 COMO PUBLICAR (GitHub, sem git)
 1. Repositorio nicolas-g-eng/manual-tecnico-wen > Add file > Upload files.
-2. Arraste o CONTEUDO desta pasta (index.html, sw.js, data.json, css/, js/, leia-me.txt), nao a pasta em si.
-3. Commit. Abra o app uma vez com internet (cache novo: wen-manual-v35-formulas-01).
-Arquivos novos: js/formulas.js e css/formulas.css. Substituidos: index.html, sw.js, data.json, js/app.js, js/engine.js, css/tema.css.
+2. Arraste o CONTEUDO da pasta v3.6 (completa) OU da pasta v3.6-SO-ALTERADOS (so o que mudou, com as subpastas js/ e media/), nao a pasta em si.
+3. Commit. Abra o app uma vez com internet para baixar o cache novo.
 
-AVISO: pre-dimensionamento. A responsabilidade tecnica (ART) e do engenheiro.
+COMO VOLTAR ATRAS
+- Envie de novo, pelo Upload files, o CONTEUDO da pasta manual-tecnico-wen-v3.5 (completa). O sw.js da v3.5 tem outro nome de cache e o app volta a v3.5.
+  O arquivo media/f312.svg pode ficar no repositorio sem efeito.
+
+AVISO: pre-dimensionamento. Verificacao preliminar de um modo de falha; nao substitui o calculo completo nem a validacao do engenheiro responsavel (ART).
